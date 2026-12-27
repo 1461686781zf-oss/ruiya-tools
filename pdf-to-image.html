@@ -41,4 +41,36 @@ pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/p
   const pdf=await pdfjsLib.getDocument({data:buf}).promise;info.textContent=`共 ${pdf.numPages} 页，逐页下载中…`;
   for(let i=1;i<=pdf.numPages;i++){const page=await pdf.getPage(i),vp=page.getViewport({scale:2});
   cv.width=vp.width;cv.height=vp.height;await page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
-  dlCanvas(cv,`page-${i}.png`);await new Promise(r=>setTimeout(r,400))}info.textContent='全部下载完成'};</script></body></html>
+  dlCanvas(cv,`page-${i}.png`);await new Promise(r=>setTimeout(r,400))}info.textContent='全部下载完成'};</script>
+<script>window.__PAGE__="pdf-to-image";</script>
+<script>
+(function(){try{
+var PAGE=window.__PAGE__||'index';
+var date=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+var ref='直接访问';try{if(document.referrer){var h=new URL(document.referrer).hostname;ref=(h===location.hostname)?'站内':h}}catch(e){}
+var dev=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'mobile':'desktop';
+var shard=Math.floor(Math.random()*32);
+var topic='naiwa-tools-stats/v1/cnt/'+date+'/'+shard;
+var tries=0;
+function go(){
+ tries++;
+ try{
+  var c=mqtt.connect('wss://broker.hivemq.com:8884/mqtt',{connectTimeout:10000,reconnectPeriod:0,clean:true});
+  var done=false,cur=null;
+  function finish(){if(done)return;done=true;
+   var d=cur||{total:0,pages:{},refs:{},devices:{}};
+   d.total=(d.total||0)+1;d.pages[PAGE]=(d.pages[PAGE]||0)+1;d.refs[ref]=(d.refs[ref]||0)+1;d.devices[dev]=(d.devices[dev]||0)+1;
+   try{c.publish(topic,JSON.stringify(d),{retain:true,qos:1},function(){try{c.end(true)}catch(e){}})}catch(e){}
+   setTimeout(function(){try{c.end(true)}catch(e){}},2500);
+  }
+  c.on('connect',function(){c.subscribe(topic,{qos:1},function(){setTimeout(finish,700)})});
+  c.on('message',function(t,m){try{cur=JSON.parse(m.toString())}catch(e){} finish()});
+  c.on('error',function(){try{c.end(true)}catch(e){} if(!done&&tries<3)setTimeout(go,2000)});
+  setTimeout(function(){try{c.end(true)}catch(e){}},14000);
+ }catch(e){}
+}
+function load(){if(window.mqtt)return go();var s=document.createElement('script');
+s.src='https://cdnjs.cloudflare.com/ajax/libs/mqtt/5.10.1/mqtt.min.js';s.onload=go;s.onerror=function(){};document.head.appendChild(s)}
+if(window.requestIdleCallback)requestIdleCallback(load,{timeout:3000});else setTimeout(load,800);
+}catch(e){}})();
+</script></body></html>

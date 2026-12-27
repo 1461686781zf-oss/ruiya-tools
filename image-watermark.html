@@ -42,4 +42,36 @@ go.onclick=async()=>{if(!f.files.length)return alert('先选图片');
   for(const file of f.files){const img=await loadImg(file);cv.width=img.width;cv.height=img.height;const x=cv.getContext('2d');x.drawImage(img,0,0);
   x.save();x.translate(cv.width/2,cv.height/2);x.rotate(-0.5);x.font=`bold ${Math.max(20,cv.width/18)}px sans-serif`;x.fillStyle=`rgba(255,255,255,${op.value/100})`;x.textAlign='center';
   const step=cv.width/2.2;for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)x.fillText(txt.value,i*step,j*step*0.7);x.restore();
-  dlCanvas(cv,'watermark-'+file.name.replace(/\.[^.]+$/,'')+'.png');await new Promise(r=>setTimeout(r,400))}};</script></body></html>
+  dlCanvas(cv,'watermark-'+file.name.replace(/\.[^.]+$/,'')+'.png');await new Promise(r=>setTimeout(r,400))}};</script>
+<script>window.__PAGE__="image-watermark";</script>
+<script>
+(function(){try{
+var PAGE=window.__PAGE__||'index';
+var date=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+var ref='直接访问';try{if(document.referrer){var h=new URL(document.referrer).hostname;ref=(h===location.hostname)?'站内':h}}catch(e){}
+var dev=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'mobile':'desktop';
+var shard=Math.floor(Math.random()*32);
+var topic='naiwa-tools-stats/v1/cnt/'+date+'/'+shard;
+var tries=0;
+function go(){
+ tries++;
+ try{
+  var c=mqtt.connect('wss://broker.hivemq.com:8884/mqtt',{connectTimeout:10000,reconnectPeriod:0,clean:true});
+  var done=false,cur=null;
+  function finish(){if(done)return;done=true;
+   var d=cur||{total:0,pages:{},refs:{},devices:{}};
+   d.total=(d.total||0)+1;d.pages[PAGE]=(d.pages[PAGE]||0)+1;d.refs[ref]=(d.refs[ref]||0)+1;d.devices[dev]=(d.devices[dev]||0)+1;
+   try{c.publish(topic,JSON.stringify(d),{retain:true,qos:1},function(){try{c.end(true)}catch(e){}})}catch(e){}
+   setTimeout(function(){try{c.end(true)}catch(e){}},2500);
+  }
+  c.on('connect',function(){c.subscribe(topic,{qos:1},function(){setTimeout(finish,700)})});
+  c.on('message',function(t,m){try{cur=JSON.parse(m.toString())}catch(e){} finish()});
+  c.on('error',function(){try{c.end(true)}catch(e){} if(!done&&tries<3)setTimeout(go,2000)});
+  setTimeout(function(){try{c.end(true)}catch(e){}},14000);
+ }catch(e){}
+}
+function load(){if(window.mqtt)return go();var s=document.createElement('script');
+s.src='https://cdnjs.cloudflare.com/ajax/libs/mqtt/5.10.1/mqtt.min.js';s.onload=go;s.onerror=function(){};document.head.appendChild(s)}
+if(window.requestIdleCallback)requestIdleCallback(load,{timeout:3000});else setTimeout(load,800);
+}catch(e){}})();
+</script></body></html>

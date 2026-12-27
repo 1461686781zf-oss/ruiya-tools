@@ -38,4 +38,36 @@ function mkCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.heig
 
 go.onclick=async()=>{if(!f.files[0])return alert('先选图片');const img=await loadImg(f.files[0]);cv.width=img.width;cv.height=img.height;
   const x=cv.getContext('2d');x.drawImage(img,0,0);const d=x.getImageData(0,0,cv.width,cv.height);
-  const code=jsQR(d.data,cv.width,cv.height);out.textContent=code?code.data:'没识别到二维码，换一张清晰点的试试'};</script></body></html>
+  const code=jsQR(d.data,cv.width,cv.height);out.textContent=code?code.data:'没识别到二维码，换一张清晰点的试试'};</script>
+<script>window.__PAGE__="qr-scan";</script>
+<script>
+(function(){try{
+var PAGE=window.__PAGE__||'index';
+var date=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+var ref='直接访问';try{if(document.referrer){var h=new URL(document.referrer).hostname;ref=(h===location.hostname)?'站内':h}}catch(e){}
+var dev=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'mobile':'desktop';
+var shard=Math.floor(Math.random()*32);
+var topic='naiwa-tools-stats/v1/cnt/'+date+'/'+shard;
+var tries=0;
+function go(){
+ tries++;
+ try{
+  var c=mqtt.connect('wss://broker.hivemq.com:8884/mqtt',{connectTimeout:10000,reconnectPeriod:0,clean:true});
+  var done=false,cur=null;
+  function finish(){if(done)return;done=true;
+   var d=cur||{total:0,pages:{},refs:{},devices:{}};
+   d.total=(d.total||0)+1;d.pages[PAGE]=(d.pages[PAGE]||0)+1;d.refs[ref]=(d.refs[ref]||0)+1;d.devices[dev]=(d.devices[dev]||0)+1;
+   try{c.publish(topic,JSON.stringify(d),{retain:true,qos:1},function(){try{c.end(true)}catch(e){}})}catch(e){}
+   setTimeout(function(){try{c.end(true)}catch(e){}},2500);
+  }
+  c.on('connect',function(){c.subscribe(topic,{qos:1},function(){setTimeout(finish,700)})});
+  c.on('message',function(t,m){try{cur=JSON.parse(m.toString())}catch(e){} finish()});
+  c.on('error',function(){try{c.end(true)}catch(e){} if(!done&&tries<3)setTimeout(go,2000)});
+  setTimeout(function(){try{c.end(true)}catch(e){}},14000);
+ }catch(e){}
+}
+function load(){if(window.mqtt)return go();var s=document.createElement('script');
+s.src='https://cdnjs.cloudflare.com/ajax/libs/mqtt/5.10.1/mqtt.min.js';s.onload=go;s.onerror=function(){};document.head.appendChild(s)}
+if(window.requestIdleCallback)requestIdleCallback(load,{timeout:3000});else setTimeout(load,800);
+}catch(e){}})();
+</script></body></html>
