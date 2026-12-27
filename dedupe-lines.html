@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文本去重 - 奶蛙工具站 免费在线工具</title>
+<meta name="description" content="去除重复行、空行，名单整理神器，本地处理。">
+<meta name="keywords" content="文本去重,去除重复行">
+<link rel="canonical" href="https://tools.ruiyagames.top/dedupe-lines.html">
+<meta property="og:title" content="文本去重 - 奶蛙工具站">
+<meta property="og:description" content="去除重复行、空行，名单整理神器，本地处理。">
+<meta property="og:type" content="website">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6090455269049183" crossorigin="anonymous"></script><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:#f4fbf7;color:#17352a}
+header{background:linear-gradient(135deg,#19b36b,#0e8a7a);color:#fff;padding:18px 16px}header a{color:#fff;text-decoration:none}
+.logo{font-size:24px;font-weight:800}.sub{opacity:.92;font-size:13px;margin-top:4px}
+main{max-width:960px;margin:0 auto;padding:16px}h1{font-size:26px;margin:8px 0}.desc{color:#4b6a5e;line-height:1.6}
+.card{background:#fff;border:1px solid #dcefe4;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 2px 10px rgba(20,90,60,.06)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tool{display:block;background:#fff;border:1px solid #dcefe4;border-radius:16px;padding:16px;text-decoration:none;color:#17352a}
+.tool .ic{font-size:30px}.tool b{display:block;margin:8px 0 4px}.tool span{font-size:12px;color:#6a8579;line-height:1.5}
+input,textarea,select{width:100%;padding:11px;border:1px solid #cfe3d8;border-radius:10px;font-size:16px;margin:6px 0;background:#fff}
+button{background:#19b36b;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}
+button.alt{background:#e7f5ee;color:#0e7a4a}button:disabled{opacity:.5}
+label{font-size:14px;font-weight:600;display:block;margin-top:10px}canvas,img.preview{max-width:100%;border-radius:10px;margin-top:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}.note{font-size:13px;color:#6a8579;line-height:1.6}
+footer{text-align:center;padding:26px 16px;color:#6a8579;font-size:13px;line-height:2}footer a{color:#0e8a7a}
+#search{font-size:17px;padding:14px}.cat{margin:22px 0 10px;font-size:19px}
+.out{white-space:pre-wrap;word-break:break-all;background:#f4fbf7;border-radius:10px;padding:12px;margin-top:10px;line-height:1.7}
+</style></head><body>
+<header><a href="index.html"><div class="logo">🐸 奶蛙工具站</div><div class="sub">免费 · 无需注册 · 本地处理不上传 · tools.ruiyagames.top</div></a></header>
+<main><p><a href="index.html">← 全部工具</a></p><h1>🧹 文本去重</h1><p class="desc">去除重复行、空行，名单整理神器，本地处理。</p><div class=card><label>每行一条</label><textarea id=txt rows=10></textarea>
+  <button id=go>去重</button><button id=copy class=alt>复制结果</button><div id=info class=note></div>
+  <textarea id=out rows=8 readonly></textarea></div></main>
+<footer>🐸 奶蛙工具站 · 全部工具在浏览器本地处理，文件不上传服务器<br>
+<a href="index.html">全部工具</a> · <a href="https://ruiyagames.top/">🎮 游戏站 ruiyagames.top</a> · <a href="https://ruiyagames.top/turtle/">饥饿乌龟</a><br>
+© 2026 ruiyagames.top</footer>
+<script>const $=id=>document.getElementById(id);
+function dl(url,name){const a=document.createElement('a');a.href=url;a.download=name;a.click()}
+function dlCanvas(c,name,type='image/png',q){c.toBlob(b=>dl(URL.createObjectURL(b),name),type,q)}
+function loadImg(file){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(file)})}
+function mkCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+
+go.onclick=()=>{const lines=txt.value.split('\n').map(s=>s.trim()).filter(Boolean);const uniq=[...new Set(lines)];
+  out.value=uniq.join('\n');info.textContent=`原来 ${lines.length} 行，去重后 ${uniq.length} 行`};
+  copy.onclick=()=>navigator.clipboard.writeText(out.value);</script></body></html>

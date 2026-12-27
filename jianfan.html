@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>简繁转换 - 奶蛙工具站 免费在线工具</title>
+<meta name="description" content="简体繁体互转，常用字映射，本地转换。">
+<meta name="keywords" content="简繁转换,简体转繁体,繁体转简体">
+<link rel="canonical" href="https://tools.ruiyagames.top/jianfan.html">
+<meta property="og:title" content="简繁转换 - 奶蛙工具站">
+<meta property="og:description" content="简体繁体互转，常用字映射，本地转换。">
+<meta property="og:type" content="website">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6090455269049183" crossorigin="anonymous"></script><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:#f4fbf7;color:#17352a}
+header{background:linear-gradient(135deg,#19b36b,#0e8a7a);color:#fff;padding:18px 16px}header a{color:#fff;text-decoration:none}
+.logo{font-size:24px;font-weight:800}.sub{opacity:.92;font-size:13px;margin-top:4px}
+main{max-width:960px;margin:0 auto;padding:16px}h1{font-size:26px;margin:8px 0}.desc{color:#4b6a5e;line-height:1.6}
+.card{background:#fff;border:1px solid #dcefe4;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 2px 10px rgba(20,90,60,.06)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tool{display:block;background:#fff;border:1px solid #dcefe4;border-radius:16px;padding:16px;text-decoration:none;color:#17352a}
+.tool .ic{font-size:30px}.tool b{display:block;margin:8px 0 4px}.tool span{font-size:12px;color:#6a8579;line-height:1.5}
+input,textarea,select{width:100%;padding:11px;border:1px solid #cfe3d8;border-radius:10px;font-size:16px;margin:6px 0;background:#fff}
+button{background:#19b36b;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}
+button.alt{background:#e7f5ee;color:#0e7a4a}button:disabled{opacity:.5}
+label{font-size:14px;font-weight:600;display:block;margin-top:10px}canvas,img.preview{max-width:100%;border-radius:10px;margin-top:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}.note{font-size:13px;color:#6a8579;line-height:1.6}
+footer{text-align:center;padding:26px 16px;color:#6a8579;font-size:13px;line-height:2}footer a{color:#0e8a7a}
+#search{font-size:17px;padding:14px}.cat{margin:22px 0 10px;font-size:19px}
+.out{white-space:pre-wrap;word-break:break-all;background:#f4fbf7;border-radius:10px;padding:12px;margin-top:10px;line-height:1.7}
+</style></head><body>
+<header><a href="index.html"><div class="logo">🐸 奶蛙工具站</div><div class="sub">免费 · 无需注册 · 本地处理不上传 · tools.ruiyagames.top</div></a></header>
+<main><p><a href="index.html">← 全部工具</a></p><h1>🀄 简繁转换</h1><p class="desc">简体繁体互转，常用字映射，本地转换。</p><div class=card><label>输入文字</label><textarea id=txt rows=6 placeholder="输入要转换的文字"></textarea>
+  <button id=s2t>简 → 繁</button><button id=t2s class=alt>繁 → 简</button><button id=copy class=alt>复制结果</button>
+  <div id=out class=out></div><p class=note>内置常用字映射，生僻字可能未转换。</p></div></main>
+<footer>🐸 奶蛙工具站 · 全部工具在浏览器本地处理，文件不上传服务器<br>
+<a href="index.html">全部工具</a> · <a href="https://ruiyagames.top/">🎮 游戏站 ruiyagames.top</a> · <a href="https://ruiyagames.top/turtle/">饥饿乌龟</a><br>
+© 2026 ruiyagames.top</footer>
+<script>const $=id=>document.getElementById(id);
+function dl(url,name){const a=document.createElement('a');a.href=url;a.download=name;a.click()}
+function dlCanvas(c,name,type='image/png',q){c.toBlob(b=>dl(URL.createObjectURL(b),name),type,q)}
+function loadImg(file){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(file)})}
+function mkCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+
+const MAP={"爱": "愛", "国": "國", "人": "人", "民": "民", "大": "大", "小": "小", "学": "學", "习": "習", "书": "書", "写": "寫", "读": "讀", "说": "說", "话": "話", "语": "語", "汉": "漢", "字": "字", "简": "簡", "体": "體", "繁": "繁", "转": "轉", "换": "換", "这": "這", "个": "個", "们": "們", "为": "為", "与": "與", "时": "時", "间": "間", "现": "現", "在": "在", "有": "有", "无": "無", "来": "來", "去": "去", "上": "上", "下": "下", "中": "中", "发": "發", "过": "過", "还": "還", "进": "進", "远": "遠", "运": "運", "动": "動", "开": "開", "关": "關", "门": "門", "问": "問", "题": "題", "见": "見", "观": "觀", "觉": "覺", "让": "讓", "认": "認", "识": "識", "记": "記", "论": "論", "讲": "講", "许": "許", "设": "設", "证": "證", "评": "評", "试": "試", "诚": "誠", "该": "該", "详": "詳", "误": "誤", "请": "請", "谁": "誰", "调": "調", "谈": "談", "谢": "謝", "钱": "錢", "铁": "鐵", "银": "銀", "长": "長", "闪": "閃", "闭": "閉", "闹": "鬧", "闻": "聞", "队": "隊", "阳": "陽", "阴": "陰", "阵": "陣", "阶": "階", "际": "際", "陆": "陸", "陈": "陳", "随": "隨", "隐": "隱", "难": "難", "雨": "雨", "雪": "雪", "云": "雲", "电": "電", "风": "風", "飞": "飛", "饭": "飯", "饮": "飲", "馆": "館", "马": "馬", "鱼": "魚", "鸟": "鳥", "龙": "龍", "龟": "龜", "蛙": "蛙", "乐": "樂", "欢": "歡", "喜": "喜", "气": "氣", "热": "熱", "情": "情", "心": "心", "想": "想", "思": "思", "意": "意", "感": "感", "朋": "朋", "友": "友", "家": "家", "庭": "庭", "父": "父", "母": "母", "儿": "兒", "女": "女", "子": "子", "孙": "孫", "老": "老", "师": "師", "生": "生", "医": "醫", "院": "院", "药": "藥", "病": "病", "车": "車", "站": "站", "路": "路", "桥": "橋", "楼": "樓", "房": "房", "厨": "廚", "卫": "衛", "厅": "廳", "卧": "臥", "买": "買", "卖": "賣", "价": "價", "格": "格", "贵": "貴", "便": "便", "宜": "宜", "商": "商", "店": "店", "市": "市", "场": "場", "超": "超", "网": "網", "络": "絡", "软": "軟", "件": "件", "硬": "硬", "盘": "盤", "键": "鍵", "鼠": "鼠", "标": "標", "屏": "屏", "幕": "幕", "视": "視", "频": "頻", "音": "音", "图": "圖", "片": "片", "照": "照", "相": "相", "机": "機", "手": "手", "号": "號", "码": "碼", "邮": "郵", "箱": "箱", "址": "址", "区": "區", "县": "縣", "镇": "鎮", "村": "村", "乡": "鄉", "省": "省", "华": "華", "东": "東", "西": "西", "南": "南", "北": "北", "边": "邊", "里": "裡", "外": "外", "后": "後", "前": "前", "左": "左", "右": "右", "高": "高", "低": "低", "短": "短", "宽": "寬", "窄": "窄", "新": "新", "旧": "舊", "好": "好", "坏": "壞", "美": "美", "丑": "醜", "快": "快", "慢": "慢", "早": "早", "晚": "晚", "今": "今", "明": "明", "昨": "昨", "年": "年", "月": "月", "日": "日", "周": "週", "期": "期", "星": "星", "点": "點", "分": "分", "秒": "秒", "钟": "鐘", "表": "表", "万": "萬", "亿": "億", "圆": "圓", "角": "角", "块": "塊", "毛": "毛", "两": "兩", "双": "雙", "对": "對", "错": "錯", "真": "真", "假": "假", "实": "實", "虚": "虛", "强": "強", "弱": "弱", "易": "易", "单": "單", "复": "複", "杂": "雜", "轻": "輕", "重": "重", "忙": "忙", "闲": "閒", "累": "累", "饿": "餓", "渴": "渴", "冷": "冷", "暖": "暖", "凉": "涼", "干": "乾", "湿": "濕", "净": "淨", "脏": "髒", "亮": "亮", "暗": "暗", "红": "紅", "绿": "綠", "蓝": "藍", "黄": "黃", "黑": "黑", "白": "白", "灰": "灰", "紫": "紫", "粉": "粉", "橙": "橙", "棕": "棕", "金": "金", "铜": "銅", "钢": "鋼", "木": "木", "林": "林", "森": "森", "树": "樹", "叶": "葉", "花": "花", "草": "草", "山": "山", "水": "水", "河": "河", "海": "海", "湖": "湖", "江": "江", "洋": "洋", "岛": "島", "塔": "塔", "城": "城", "农": "農", "工": "工", "业": "業", "政": "政", "府": "府", "军": "軍", "警": "警", "法": "法", "律": "律", "规": "規", "则": "則", "制": "制", "度": "度", "经": "經", "济": "濟", "贸": "貿", "行": "行", "券": "券", "股": "股", "票": "票", "投": "投", "资": "資", "理": "理", "财": "財", "保": "保", "险": "險", "税": "稅", "费": "費", "值": "值", "产": "產", "品": "品", "质": "質", "量": "量", "服": "服", "务": "務", "客": "客", "户": "戶", "消": "消", "者": "者", "竞": "競", "争": "爭", "合": "合", "作": "作", "团": "團", "领": "領", "导": "導", "管": "管", "员": "員", "职": "職", "板": "板", "总": "總", "裁": "裁", "董": "董", "事": "事", "会": "會", "议": "議", "报": "報", "告": "告", "计": "計", "划": "劃", "方": "方", "案": "案", "目": "目", "任": "任", "项": "項", "程": "程", "建": "建", "研": "研", "究": "究", "技": "技", "术": "術", "科": "科", "教": "教", "育": "育", "培": "培", "训": "訓", "考": "考", "成": "成", "绩": "績", "毕": "畢", "招": "招", "聘": "聘", "历": "歷", "面": "麵", "福": "福", "利": "利", "休": "休", "息": "息", "旅": "旅", "游": "遊", "酒": "酒", "餐": "餐", "菜": "菜", "茶": "茶", "咖": "咖", "啡": "啡", "啤": "啤", "果": "果", "汁": "汁", "牛": "牛", "奶": "奶", "包": "包", "蛋": "蛋", "糕": "糕", "糖": "糖", "盐": "鹽", "油": "油", "米": "米", "条": "條", "饺": "餃", "馒": "饅", "头": "頭", "汤": "湯", "粥": "粥", "肉": "肉", "鸡": "雞", "鸭": "鴨", "鹅": "鵝", "猪": "豬", "羊": "羊", "虾": "蝦", "蟹": "蟹", "贝": "貝", "蔬": "蔬", "苹": "蘋", "香": "香", "蕉": "蕉", "瓜": "瓜", "葡": "葡", "萄": "萄", "柠": "檸", "檬": "檬", "桃": "桃", "梨": "梨", "杏": "杏", "李": "李", "梅": "梅", "枣": "棗", "栗": "栗", "核": "核"};
+  function conv(s,rev){let r='';for(const ch of s)r+=rev?(MAP[ch]||ch):(Object.keys(MAP).find(k=>MAP[k]===ch)||ch);return r}
+  const REV={};for(const k in MAP)REV[MAP[k]]=k;
+  s2t.onclick=()=>out.textContent=[...txt.value].map(c=>MAP[c]||c).join('');
+  t2s.onclick=()=>out.textContent=[...txt.value].map(c=>REV[c]||c).join('');
+  copy.onclick=()=>navigator.clipboard.writeText(out.textContent);</script></body></html>

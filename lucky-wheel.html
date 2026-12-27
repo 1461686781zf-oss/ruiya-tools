@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>抽奖大转盘 - 奶蛙工具站 免费在线工具</title>
+<meta name="description" content="直播抽奖、聚会决定吃什么，转盘随机抽，免费好玩。">
+<meta name="keywords" content="抽奖转盘,大转盘,随机抽奖">
+<link rel="canonical" href="https://tools.ruiyagames.top/lucky-wheel.html">
+<meta property="og:title" content="抽奖大转盘 - 奶蛙工具站">
+<meta property="og:description" content="直播抽奖、聚会决定吃什么，转盘随机抽，免费好玩。">
+<meta property="og:type" content="website">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6090455269049183" crossorigin="anonymous"></script><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:#f4fbf7;color:#17352a}
+header{background:linear-gradient(135deg,#19b36b,#0e8a7a);color:#fff;padding:18px 16px}header a{color:#fff;text-decoration:none}
+.logo{font-size:24px;font-weight:800}.sub{opacity:.92;font-size:13px;margin-top:4px}
+main{max-width:960px;margin:0 auto;padding:16px}h1{font-size:26px;margin:8px 0}.desc{color:#4b6a5e;line-height:1.6}
+.card{background:#fff;border:1px solid #dcefe4;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 2px 10px rgba(20,90,60,.06)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tool{display:block;background:#fff;border:1px solid #dcefe4;border-radius:16px;padding:16px;text-decoration:none;color:#17352a}
+.tool .ic{font-size:30px}.tool b{display:block;margin:8px 0 4px}.tool span{font-size:12px;color:#6a8579;line-height:1.5}
+input,textarea,select{width:100%;padding:11px;border:1px solid #cfe3d8;border-radius:10px;font-size:16px;margin:6px 0;background:#fff}
+button{background:#19b36b;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}
+button.alt{background:#e7f5ee;color:#0e7a4a}button:disabled{opacity:.5}
+label{font-size:14px;font-weight:600;display:block;margin-top:10px}canvas,img.preview{max-width:100%;border-radius:10px;margin-top:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}.note{font-size:13px;color:#6a8579;line-height:1.6}
+footer{text-align:center;padding:26px 16px;color:#6a8579;font-size:13px;line-height:2}footer a{color:#0e8a7a}
+#search{font-size:17px;padding:14px}.cat{margin:22px 0 10px;font-size:19px}
+.out{white-space:pre-wrap;word-break:break-all;background:#f4fbf7;border-radius:10px;padding:12px;margin-top:10px;line-height:1.7}
+</style></head><body>
+<header><a href="index.html"><div class="logo">🐸 奶蛙工具站</div><div class="sub">免费 · 无需注册 · 本地处理不上传 · tools.ruiyagames.top</div></a></header>
+<main><p><a href="index.html">← 全部工具</a></p><h1>🎡 抽奖大转盘</h1><p class="desc">直播抽奖、聚会决定吃什么，转盘随机抽，免费好玩。</p><div class=card><label>选项（每行一个）</label><textarea id=txt rows=6>火锅
+烤肉
+麻辣烫
+寿司
+汉堡
+拉面</textarea>
+  <button id=go>开始转动</button><div id=out class=out>结果会显示在这里</div><canvas id=cv width=560 height=560></canvas></div></main>
+<footer>🐸 奶蛙工具站 · 全部工具在浏览器本地处理，文件不上传服务器<br>
+<a href="index.html">全部工具</a> · <a href="https://ruiyagames.top/">🎮 游戏站 ruiyagames.top</a> · <a href="https://ruiyagames.top/turtle/">饥饿乌龟</a><br>
+© 2026 ruiyagames.top</footer>
+<script>const $=id=>document.getElementById(id);
+function dl(url,name){const a=document.createElement('a');a.href=url;a.download=name;a.click()}
+function dlCanvas(c,name,type='image/png',q){c.toBlob(b=>dl(URL.createObjectURL(b),name),type,q)}
+function loadImg(file){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(file)})}
+function mkCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+
+let angle=0,spinning=false;const COLORS=['#19b36b','#ffb020','#ff6b6b','#4dabf7','#9775fa','#ffa94d','#63e6be','#f783ac'];
+  function items(){return txt.value.split('\n').map(s=>s.trim()).filter(Boolean)}
+  function draw(){const it=items(),x=cv.getContext('2d'),cx=280,cy=280,r=260;x.clearRect(0,0,560,560);
+  it.forEach((s,i)=>{const a0=angle+i*2*Math.PI/it.length,a1=angle+(i+1)*2*Math.PI/it.length;
+  x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,r,a0,a1);x.fillStyle=COLORS[i%8];x.fill();
+  x.save();x.translate(cx,cy);x.rotate((a0+a1)/2);x.fillStyle='#fff';x.font='bold 26px sans-serif';x.textAlign='right';x.fillText(s,r-16,9);x.restore()});
+  x.beginPath();x.moveTo(cx-18,8);x.lineTo(cx+18,8);x.lineTo(cx,44);x.fillStyle='#17352a';x.fill()}
+  txt.oninput=draw;draw();
+  go.onclick=()=>{if(spinning)return;spinning=true;const it=items(),target=angle+Math.PI*10+Math.random()*Math.PI*2,start=angle,t0=performance.now();
+  (function anim(t){const p=Math.min(1,(t-t0)/4200),e=1-Math.pow(1-p,3);angle=start+(target-start)*e;draw();
+  if(p<1)requestAnimationFrame(anim);else{spinning=false;const idx=Math.floor(((Math.PI*1.5-angle)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)/(2*Math.PI/it.length));
+  out.textContent='🎉 抽中：'+it[idx]}})(t0)};</script></body></html>
