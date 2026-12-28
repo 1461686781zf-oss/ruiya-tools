@@ -49,7 +49,7 @@ function loadImg(file){return new Promise((res,rej)=>{const i=new Image();i.onlo
 function mkCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
 
 
-const NAMES={"image-compress": "图片压缩", "image-convert": "图片格式转换", "image-crop": "图片裁剪", "image-watermark": "图片加水印", "image-mosaic": "图片打码", "image-grid9": "九宫格切图", "image-stitch": "长图拼接", "id-photo": "证件照换底色", "qr-generate": "二维码生成", "qr-scan": "二维码识别", "word-count": "字数统计", "text-to-speech": "文字转语音", "jianfan": "简繁转换", "dedupe-lines": "文本去重", "pdf-to-image": "PDF转图片", "image-to-pdf": "图片转PDF", "lucky-wheel": "抽奖大转盘", "random-group": "随机分组", "avatar-round": "圆形头像裁剪", "index": "主页"},NS='naiwa-tools-stats/v1',HASH='a0bce043d4d5dfa5c80778e05e22b0bec5e190e94db4c28f8eba3dbc602b8903';
+const NAMES={"image-compress": "图片压缩", "image-convert": "图片格式转换", "image-crop": "图片裁剪", "image-watermark": "图片加水印", "image-mosaic": "图片打码", "image-grid9": "九宫格切图", "image-stitch": "长图拼接", "id-photo": "证件照换底色", "qr-generate": "二维码生成", "qr-scan": "二维码识别", "word-count": "字数统计", "text-to-speech": "文字转语音", "jianfan": "简繁转换", "dedupe-lines": "文本去重", "pdf-to-image": "PDF转图片", "image-to-pdf": "图片转PDF", "lucky-wheel": "抽奖大转盘", "random-group": "随机分组", "avatar-round": "圆形头像裁剪", "kinship": "亲戚称呼计算器", "text-meme": "文字转表情包", "password": "随机密码生成器", "countdown": "日期倒计时", "salary": "工资到手计算器", "index": "主页"},NS='naiwa-tools-stats/v1',HASH='a0bce043d4d5dfa5c80778e05e22b0bec5e190e94db4c28f8eba3dbc602b8903';
 async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
 return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 enter.onclick=async()=>{if(await sha('naiwa-stats-salt:'+pw.value)===HASH){gate.style.display='none';panel.style.display='block';load()}

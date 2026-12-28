@@ -1,0 +1,168 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日期倒计时 - 奶蛙工具站 免费在线工具</title>
+<meta name="description" content="选一个日期算还有多少天或已过多少天，也可计算两个日期相差几天，并可生成分享图下载。免费无需注册，本地计算不上传。">
+<meta name="keywords" content="日期倒计时,天数计算,还有多少天,日期相差天数,倒数日">
+<link rel="canonical" href="https://tools.ruiyagames.top/countdown.html">
+<meta property="og:title" content="日期倒计时 - 奶蛙工具站">
+<meta property="og:description" content="选一个日期算还有多少天或已过多少天，也可计算两个日期相差几天，并可生成分享图下载。免费无需注册，本地计算不上传。">
+<meta property="og:type" content="website">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6090455269049183" crossorigin="anonymous"></script><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:#f4fbf7;color:#17352a}
+header{background:linear-gradient(135deg,#19b36b,#0e8a7a);color:#fff;padding:18px 16px}header a{color:#fff;text-decoration:none}
+.logo{font-size:24px;font-weight:800}.sub{opacity:.92;font-size:13px;margin-top:4px}
+main{max-width:960px;margin:0 auto;padding:16px}h1{font-size:26px;margin:8px 0}.desc{color:#4b6a5e;line-height:1.6}
+.card{background:#fff;border:1px solid #dcefe4;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 2px 10px rgba(20,90,60,.06)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tool{display:block;background:#fff;border:1px solid #dcefe4;border-radius:16px;padding:16px;text-decoration:none;color:#17352a}
+.tool .ic{font-size:30px}.tool b{display:block;margin:8px 0 4px}.tool span{font-size:12px;color:#6a8579;line-height:1.5}
+input,textarea,select{width:100%;padding:11px;border:1px solid #cfe3d8;border-radius:10px;font-size:16px;margin:6px 0;background:#fff}
+button{background:#19b36b;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}
+button.alt{background:#e7f5ee;color:#0e7a4a}button:disabled{opacity:.5}
+label{font-size:14px;font-weight:600;display:block;margin-top:10px}canvas,img.preview{max-width:100%;border-radius:10px;margin-top:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}.note{font-size:13px;color:#6a8579;line-height:1.6}
+footer{text-align:center;padding:26px 16px;color:#6a8579;font-size:13px;line-height:2}footer a{color:#0e8a7a}
+#search{font-size:17px;padding:14px}.cat{margin:22px 0 10px;font-size:19px}
+.out{white-space:pre-wrap;word-break:break-all;background:#f4fbf7;border-radius:10px;padding:12px;margin-top:10px;line-height:1.7}
+</style></head><body>
+<header><a href="index.html"><div class="logo">🐸 奶蛙工具站</div><div class="sub">免费 · 无需注册 · 本地处理不上传 · tools.ruiyagames.top</div></a></header>
+<main><p><a href="index.html">← 全部工具</a></p><h1>⏳ 日期倒计时</h1><p class="desc">选一个日期算还有多少天或已过多少天，也可计算两个日期相差几天，并可生成分享图下载。免费无需注册，本地计算不上传。</p><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:#f4fbf7;color:#17352a}
+header{background:linear-gradient(135deg,#19b36b,#0e8a7a);color:#fff;padding:18px 16px}header a{color:#fff;text-decoration:none}
+.logo{font-size:24px;font-weight:800}.sub{opacity:.92;font-size:13px;margin-top:4px}
+main{max-width:960px;margin:0 auto;padding:16px}h1{font-size:26px;margin:8px 0}.desc{color:#4b6a5e;line-height:1.6}
+.card{background:#fff;border:1px solid #dcefe4;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 2px 10px rgba(20,90,60,.06)}
+input,textarea,select{width:100%;padding:11px;border:1px solid #cfe3d8;border-radius:10px;font-size:16px;margin:6px 0;background:#fff}
+button{background:#19b36b;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}
+button.alt{background:#e7f5ee;color:#0e7a4a}button:disabled{opacity:.5}
+label{font-size:14px;font-weight:600;display:block;margin-top:10px}canvas,img.preview{max-width:100%;border-radius:10px;margin-top:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}.note{font-size:13px;color:#6a8579;line-height:1.6}
+footer{text-align:center;padding:26px 16px;color:#6a8579;font-size:13px;line-height:2}footer a{color:#0e8a7a}
+main a{color:#0e8a7a}
+input[type=date]{min-height:48px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px}.seg button{margin:0;padding:10px 14px;font-size:15px;flex:1;min-width:120px}.seg button.on{background:#19b36b;color:#fff}
+.big{font-size:64px;font-weight:800;color:#0e8a7a;text-align:center;line-height:1.15;word-break:break-all;margin:6px 0}
+.big small{font-size:24px;margin-left:6px;color:#17352a}
+.center{text-align:center}.card .note{text-align:center}
+#preview{display:block;width:100%;max-width:360px;margin:12px auto;box-shadow:0 6px 22px rgba(20,90,60,.15)}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.quick button{margin:0;padding:8px 12px;font-size:13px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#17352a;color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:.3s;pointer-events:none;font-size:14px;z-index:9;white-space:nowrap}
+#toast.show{opacity:1}
+@media(max-width:480px){.big{font-size:52px}}
+</style>
+<div class="card">
+  <div class="seg" id="modeSeg"><button data-v="count" class="alt on">⏳ 倒计时</button><button data-v="diff" class="alt">📆 日期相差</button></div>
+  <div id="countBox"><label>事件名称</label><input id="title" value="高考" maxlength="16" placeholder="如：高考 / 生日 / 放假">
+    <label>目标日期</label><input type="date" id="target">
+    <div class="quick" id="quick"></div></div>
+  <div id="diffBox" style="display:none"><label>开始日期</label><input type="date" id="from"><label>结束日期</label><input type="date" id="to"></div>
+</div>
+<div class="card"><div class="note" id="sub">请选择日期</div><div id="big" class="big">—</div><div class="note" id="sub2"></div></div>
+<div class="card"><img id="preview" class="preview" alt="分享图预览"><canvas id="cv" style="display:none"></canvas>
+  <div class="row"><button id="share">⬇️ 生成并下载分享图</button></div>
+  <p class="note">分享图 1080 × 1350 px，适合发朋友圈、群聊。预览图随输入实时更新。</p></div>
+<p class="note">说明：按你设备的本地日期计算，「还有 N 天」不含今天；两个日期相差天数不记首尾。全部本地计算，不上传。</p><div id="toast"></div></main>
+<footer>🐸 奶蛙工具站 · 全部工具在浏览器本地处理，文件不上传服务器<br>
+<a href="index.html">全部工具</a> · <a href="https://ruiyagames.top/">🎮 游戏站 ruiyagames.top</a> · <a href="https://ruiyagames.top/turtle/">饥饿乌龟</a><br>
+© 2026 ruiyagames.top</footer>
+<script>const $=id=>document.getElementById(id);
+function dl(url,name){const a=document.createElement('a');a.href=url;a.download=name;a.click()}
+function dlCanvas(c,name,type='image/png',q){c.toBlob(b=>dl(URL.createObjectURL(b),name),type,q)}
+function loadImg(file){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(file)})}
+function mkCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+
+let tt;function toast(s){const t=$('toast');t.textContent=s;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1800)}
+function dl(url,name){const a=document.createElement('a');a.href=url;a.download=name;a.click()}
+function dlCanvas(c,name,type='image/png',q){c.toBlob(b=>dl(URL.createObjectURL(b),name),type,q)}
+
+let mode='count';
+const DAY=86400000;
+function today(){const n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())}
+function parse(s){const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)}
+function ymd(u){return new Date(u).toISOString().slice(0,10)}
+function fmtCN(s){const [y,m,d]=s.split('-').map(Number);return `${y}年${m}月${d}日`}
+const WEEK=['日','一','二','三','四','五','六'];
+function weekCN(s){return '星期'+WEEK[new Date(parse(s)).getUTCDay()]}
+
+function calc(){
+  if(mode==='count'){const s=$('target').value;if(!s)return null;const d=Math.round((parse(s)-today())/DAY);return{kind:'count',d,target:s}}
+  const a=$('from').value,b=$('to').value;if(!a||!b)return null;return{kind:'diff',d:Math.round((parse(b)-parse(a))/DAY),a,b};
+}
+function show(){
+  const r=calc(),big=$('big'),sub=$('sub'),sub2=$('sub2');
+  if(!r){big.textContent='—';sub.textContent='请选择日期';sub2.textContent='';$('preview').style.display='none';return}
+  if(r.kind==='count'){
+    const name=$('title').value.trim()||'这一天',w=`（${fmtCN(r.target)} ${weekCN(r.target)}）`;
+    if(r.d>0){big.innerHTML=r.d+'<small>天</small>';sub.textContent=`距离「${name}」还有`;sub2.textContent=`${w}，约 ${Math.floor(r.d/7)} 周 ${r.d%7} 天`}
+    else if(r.d===0){big.textContent='就是今天';sub.textContent=`「${name}」${w}`;sub2.textContent='就是今天，好好度过吧！'}
+    else{big.innerHTML=(-r.d)+'<small>天</small>';sub.textContent=`「${name}」已经过去`;sub2.textContent=w}
+  }else{
+    const d=Math.abs(r.d);
+    big.innerHTML=d+'<small>天</small>';sub.textContent=`${fmtCN(r.a)} → ${fmtCN(r.b)}`;sub2.textContent=`相差 ${d} 天，首尾都算则是 ${d+1} 天`;
+  }
+  draw(r);
+}
+// 分享图
+function draw(r){
+  const c=$('cv'),x=c.getContext('2d'),W=1080,H=1350;c.width=W;c.height=H;
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#19b36b');g.addColorStop(1,'#0e8a7a');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle='rgba(255,255,255,.08)';x.beginPath();x.arc(W-120,130,230,0,7);x.fill();x.beginPath();x.arc(110,H-150,270,0,7);x.fill();
+  x.textAlign='center';x.textBaseline='middle';
+  const F=(s,w=700)=>`${w} ${s}px -apple-system,'PingFang SC','Microsoft YaHei',sans-serif`;
+  // put：文字超宽时自动缩小字号
+  const put=(txt,px,y,maxW,w=700,color='#fff',weight=700)=>{let s=px;x.font=F(s,weight);while(x.measureText(txt).width>maxW&&s>24){s-=4;x.font=F(s,weight)}x.fillStyle=color;x.fillText(txt,W/2,y)};
+  put('🐸 奶蛙工具站 · 倒计时',36,120,W-160,500,'rgba(255,255,255,.85)',500);
+  if(r.kind==='count'){
+    let name=$('title').value.trim()||'这一天';if(name.length>12)name=name.slice(0,11)+'…';
+    if(r.d===0){put(`「${name}」`,88,420,W-120);put('就是今天',200,760,W-160,800);put(fmtCN(r.target)+' '+weekCN(r.target),44,960,W-200,400,'rgba(255,255,255,.9)',400)}
+    else{put(r.d>0?`距离「${name}」`:`「${name}」已过去`,84,400,W-120);put(String(Math.abs(r.d)),440,720,W-200,800);put('天',80,950,W-200);put(fmtCN(r.target)+' '+weekCN(r.target),44,1080,W-200,400,'rgba(255,255,255,.9)',400)}
+  }else{const d=Math.abs(r.d);put('两个日期相差',84,400,W-120);put(String(d),440,720,W-200,800);put('天',80,950,W-200);put(`${fmtCN(r.a)} → ${fmtCN(r.b)}`,44,1080,W-160,400,'rgba(255,255,255,.9)',400)}
+  put('tools.ruiyagames.top · 免费 · 本地计算',32,H-80,W-200,400,'rgba(255,255,255,.75)',400);
+  $('preview').src=c.toDataURL('image/png');$('preview').style.display='block';
+}
+// 交互
+document.querySelectorAll('#modeSeg button').forEach(b=>b.onclick=()=>{mode=b.dataset.v;document.querySelectorAll('#modeSeg button').forEach(x=>x.classList.toggle('on',x===b));
+  $('countBox').style.display=mode==='count'?'':'none';$('diffBox').style.display=mode==='diff'?'':'none';show()});
+['title','target','from','to'].forEach(id=>$(id).oninput=show);
+$('share').onclick=()=>{const r=calc();if(!r){toast('请先选择日期');return}
+  const name=r.kind==='count'?($('title').value.trim()||'倒计时'):'日期相差';dlCanvas($('cv'),name.replace(/[\\/:*?"<>|\s]+/g,'_')+'-'+ymd(today())+'.png');toast('已开始下载')};
+// 默认值：下次高考（6月7日）；相差模式默认今年1月1日到今天
+(function(){const t=today(),y=new Date(t).getUTCFullYear();let ty=y;if(Date.UTC(ty,5,7)<t)ty++;$('target').value=`${ty}-06-07`;$('from').value=`${y}-01-01`;$('to').value=ymd(t)})();
+// 快捷日期
+[['明天',1],['一周后',7],['30天后',30],['100天后',100],['元旦',null],['过年',null]].forEach(([n,off])=>{const b=document.createElement('button');b.className='alt';b.textContent=n;
+  b.onclick=()=>{const t=today(),y=new Date(t).getUTCFullYear();let v;
+    if(off)v=ymd(t+off*DAY);else if(n==='元旦')v=`${Date.UTC(y,0,1)>=t?y:y+1}-01-01`;else{const L=[['2027-02-06'],['2028-01-26'],['2029-02-13'],['2030-02-03'],['2031-01-23'],['2032-02-11'],['2033-01-31'],['2034-02-19'],['2035-02-08'],['2036-01-28']];
+      v=(L.find(s=>parse(s[0])>=t)||L)[0]}
+    $('target').value=v;if(!$('title').value.trim()||$('title').value==='高考')$('title').value=n;show()};$('quick').appendChild(b)});
+show();
+</script>
+<script>window.__PAGE__="countdown";</script>
+<script>
+(function(){try{
+var PAGE=window.__PAGE__||'index';
+var date=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+var ref='直接访问';try{if(document.referrer){var h=new URL(document.referrer).hostname;ref=(h===location.hostname)?'站内':h}}catch(e){}
+var dev=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'mobile':'desktop';
+var shard=Math.floor(Math.random()*32);
+var topic='naiwa-tools-stats/v1/cnt/'+date+'/'+shard;
+var tries=0;
+function go(){
+ tries++;
+ try{
+  var c=mqtt.connect('wss://broker.hivemq.com:8884/mqtt',{connectTimeout:10000,reconnectPeriod:0,clean:true});
+  var done=false,cur=null;
+  function finish(){if(done)return;done=true;
+   var d=cur||{total:0,pages:{},refs:{},devices:{}};
+   d.total=(d.total||0)+1;d.pages[PAGE]=(d.pages[PAGE]||0)+1;d.refs[ref]=(d.refs[ref]||0)+1;d.devices[dev]=(d.devices[dev]||0)+1;
+   try{c.publish(topic,JSON.stringify(d),{retain:true,qos:1},function(){try{c.end(true)}catch(e){}})}catch(e){}
+   setTimeout(function(){try{c.end(true)}catch(e){}},2500);
+  }
+  c.on('connect',function(){c.subscribe(topic,{qos:1},function(){setTimeout(finish,700)})});
+  c.on('message',function(t,m){try{cur=JSON.parse(m.toString())}catch(e){} finish()});
+  c.on('error',function(){try{c.end(true)}catch(e){} if(!done&&tries<3)setTimeout(go,2000)});
+  setTimeout(function(){try{c.end(true)}catch(e){}},14000);
+ }catch(e){}
+}
+function load(){if(window.mqtt)return go();var s=document.createElement('script');
+s.src='https://cdnjs.cloudflare.com/ajax/libs/mqtt/5.10.1/mqtt.min.js';s.onload=go;s.onerror=function(){};document.head.appendChild(s)}
+if(window.requestIdleCallback)requestIdleCallback(load,{timeout:3000});else setTimeout(load,800);
+}catch(e){}})();
+</script></body></html>
